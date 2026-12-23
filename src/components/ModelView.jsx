@@ -9,7 +9,7 @@ import * as THREE from "three";
 import Lights from "./Lights";
 import Loader from "./Loader";
 import IPhone from "./IPhone";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 
 const ModelView = ({
   index,
@@ -20,8 +20,11 @@ const ModelView = ({
   size,
   item,
 }) => {
+  const viewRef = useRef();
+
   return (
     <View
+      ref={viewRef}
       index={index}
       id={gsapType}
       className={`w-full h-full absolute ${index === 2 ? "right-[-100%]" : ""}`}
@@ -49,7 +52,7 @@ const ModelView = ({
         name={`${index === 1} ? 'small' : 'large'`}
         position={[0, 0, 0]}
       >
-        <Suspense fallback={<Loader />}>
+        <Suspense fallback={<Loader portal={viewRef} />}>
           <IPhone
             scale={index === 1 ? [15, 15, 15] : [17, 17, 17]}
             item={item}
