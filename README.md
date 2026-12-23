@@ -9,16 +9,18 @@ This is a partial clone of Apple's iPhone 15 pro product page where I am using G
 
 ## Technologies used:
 
-- React
-- Three.js
-- GSAP
-- Vite
-- Tailwind CSS
-- Sentry
+- React 19
+- Three.js 0.181 (with React Three Fiber 9 and Drei 10)
+- GSAP 3
+- Vite 8
+- Tailwind CSS 3
+- Sentry 11
 
 ![How to use](https://media.giphy.com/media/Wsju5zAb5kcOfxJV9i/giphy.gif)
 
 ## How to get this up and running on my machine?
+
+You need Node 24 (22.13 or a newer 22 works too)
 
 Just clone this repo
 

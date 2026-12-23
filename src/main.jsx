@@ -8,15 +8,18 @@ Sentry.init({
   dsn: "https://ce0348dae1f39d0c79432705fb4240d1@o4507022380302336.ingest.us.sentry.io/4507022382268416",
   integrations: [
     Sentry.browserTracingIntegration(),
-    Sentry.metrics.metricsAggregatorIntegration(),
-    Sentry.reactRouterV6BrowserTracingIntegration({
-      useEffect: React.useEffect,
-    }),
+    Sentry.reactRouterBrowserTracingIntegration({}),
     Sentry.replayIntegration({
       maskAllText: false,
       blockAllMedia: false,
     }),
   ],
+  // Sentry 11 collects much more by default, this keeps it at what version 7 sent
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpBodies: [],
+  },
   // Performance Monitoring
   tracesSampleRate: 1.0, //  Capture 100% of the transactions
   // Set 'tracePropagationTargets' to control for which URLs distributed tracing should be enabled
