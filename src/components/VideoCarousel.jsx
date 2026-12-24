@@ -3,6 +3,7 @@ import { highlightsSlides } from "../constants";
 import gsap from "gsap";
 import { pauseImg, playImg, replayImg } from "../utils";
 import { useGSAP } from "@gsap/react";
+import { reduceMotion } from "../utils/animations";
 
 // After the last slide the button offers a replay
 const toNextSlide = (video) =>
@@ -27,7 +28,7 @@ const VideoCarousel = () => {
   useGSAP(() => {
     gsap.to("#slider", {
       transform: `translateX(${-100 * videoId}%) `,
-      duration: 2,
+      duration: reduceMotion ? 0 : 2,
       ease: "power2.inOut",
     });
   }, [videoId]);
@@ -43,7 +44,7 @@ const VideoCarousel = () => {
         setVideo((prevVideo) => ({
           ...prevVideo,
           startPlay: true,
-          isPlaying: true,
+          isPlaying: !reduceMotion,
         }));
       },
     });

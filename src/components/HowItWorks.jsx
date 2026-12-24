@@ -3,30 +3,32 @@ import { chipImg, frameImg, frameVideo } from "../utils";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
-import { animateWithGsap } from "../utils/animations";
+import { animateWithGsap, reduceMotion } from "../utils/animations";
 
 const HowItWorks = () => {
   const videoRef = useRef();
 
   useGSAP(() => {
-    gsap.from("#chip", {
-      scrollTrigger: {
-        trigger: "#chip",
-        start: "20% bottom",
-      },
-      opacity: 0,
-      scale: 2,
-      duration: 2,
-      ease: "power2.inOut",
-    });
+    if (!reduceMotion) {
+      gsap.from("#chip", {
+        scrollTrigger: {
+          trigger: "#chip",
+          start: "20% bottom",
+        },
+        opacity: 0,
+        scale: 2,
+        duration: 2,
+        ease: "power2.inOut",
+      });
 
-    // preload="none" and no autoPlay: the video loads when it comes into view
-    ScrollTrigger.create({
-      trigger: videoRef.current,
-      once: true,
-      // A browser may refuse to play (low power mode), then the first picture stays
-      onEnter: () => videoRef.current.play().catch(() => {}),
-    });
+      // preload="none" and no autoPlay: the video loads when it comes into view
+      ScrollTrigger.create({
+        trigger: videoRef.current,
+        once: true,
+        // A browser may refuse to play (low power mode), then the page stays quiet
+        onEnter: () => videoRef.current.play().catch(() => {}),
+      });
+    }
 
     animateWithGsap(".g_fadeIn", {
       opacity: 1,
@@ -65,9 +67,10 @@ const HowItWorks = () => {
             </div>
             <div className="hiw-video">
               <video
-                className="pointer-events-none"
+                className={reduceMotion ? "" : "pointer-events-none"}
                 playsInline
-                preload="none"
+                preload={reduceMotion ? "metadata" : "none"}
+                controls={reduceMotion}
                 muted
                 ref={videoRef}
               >
