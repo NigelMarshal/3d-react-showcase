@@ -11,5 +11,10 @@ export default defineConfig({
 
   build: {
     sourcemap: true
+  },
+
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test-setup.js"
   }
 })
