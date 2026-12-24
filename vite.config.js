@@ -6,7 +6,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react(), sentryVitePlugin({
     org: "nigelmarshal",
-    project: "javascript-react"
+    project: "javascript-react",
+    // Without this every build and test run reports to Sentry
+    telemetry: false
   })],
 
   build: {
