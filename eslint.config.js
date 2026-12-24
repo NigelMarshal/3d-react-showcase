@@ -17,7 +17,7 @@ export default defineConfig([
     rules: {
       "react-refresh/only-export-components": [
         "warn",
-        { allowConstantExport: true, extraHOCs: ["withProfiler"] },
+        { allowConstantExport: true },
       ],
     },
   },

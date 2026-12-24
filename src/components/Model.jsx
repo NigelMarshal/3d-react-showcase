@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { View } from "@react-three/drei";
-import * as Sentry from "@sentry/react";
+import ErrorBoundary from "./ErrorBoundary";
 import { models, sizes } from "../constants/index";
 import { animateWithGsap, animateWithGsapTimeline } from "../utils/animations";
 
@@ -55,7 +55,7 @@ const Model = () => {
           Take a closer look.
         </h2>
 
-        <Sentry.ErrorBoundary
+        <ErrorBoundary
           fallback={
             <p className="text-gray text-center py-20">
               The 3D model could not load here. The rest of the page still works.
@@ -136,7 +136,7 @@ const Model = () => {
               </div>
             </div>
           </div>
-        </Sentry.ErrorBoundary>
+        </ErrorBoundary>
       </div>
     </section>
   );
