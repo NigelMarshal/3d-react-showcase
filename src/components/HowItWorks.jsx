@@ -1,7 +1,8 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { chipImg, frameImg, frameVideo } from "../utils";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 import { animateWithGsap } from "../utils/animations";
 
 const HowItWorks = () => {
@@ -17,6 +18,14 @@ const HowItWorks = () => {
       scale: 2,
       duration: 2,
       ease: "power2.inOut",
+    });
+
+    // preload="none" and no autoPlay: the video loads when it comes into view
+    ScrollTrigger.create({
+      trigger: videoRef.current,
+      once: true,
+      // A browser may refuse to play (low power mode), then the first picture stays
+      onEnter: () => videoRef.current.play().catch(() => {}),
     });
 
     animateWithGsap(".g_fadeIn", {
@@ -60,7 +69,6 @@ const HowItWorks = () => {
                 playsInline
                 preload="none"
                 muted
-                autoPlay
                 ref={videoRef}
               >
                 <source src={frameVideo} type="video/mp4" />
