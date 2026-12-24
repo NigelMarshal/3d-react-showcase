@@ -19,6 +19,37 @@ const Footer = () => {
           </a>
         </div>
 
+        <p className="text-gray text-xs mt-5">
+          A practice project, not from Apple. 3D model:{" "}
+          <a
+            className="underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7"
+          >
+            Apple iPhone 15 Pro Max Black
+          </a>{" "}
+          by{" "}
+          <a
+            className="underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://sketchfab.com/Polyman_3D"
+          >
+            polyman
+          </a>
+          ,{" "}
+          <a
+            className="underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://creativecommons.org/licenses/by/4.0/"
+          >
+            CC BY 4.0
+          </a>
+          , with changed colours and screen.
+        </p>
+
         <div className="bg-neutral-700 my-5 h-[1px] w-full" />
 
         <div className="flex md:flex-row flex-col md:items-center justify-between">

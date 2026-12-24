@@ -7,6 +7,8 @@
 
 This is a partial clone of Apple's iPhone 15 pro product page where I am using GSAP for animation triggers coupled with Three.js to interact with 3D models of the iPhone, allowing the user to view different iPhone sizes and color schemes. The project is set up with Vite and connected with Sentry for error logging.
 
+It is a practice project, not made by or linked to Apple.
+
 ## Technologies used:
 
 - React 19
@@ -31,3 +33,9 @@ run `npm install` to install the necessary packages
 and then run `npm run dev` to boot up local server
 
 And you're all ready to go!
+
+`npm test` runs the tests, `npm run lint` checks the code
+
+## Credits
+
+The 3D model is ["Apple iPhone 15 Pro Max Black"](https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7) by [polyman](https://sketchfab.com/Polyman_3D), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I changed its colours and the picture on its screen.
