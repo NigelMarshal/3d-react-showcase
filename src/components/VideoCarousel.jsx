@@ -4,21 +4,25 @@ import gsap from "gsap";
 import { pauseImg, playImg, replayImg } from "../utils";
 import { useGSAP } from "@gsap/react";
 
+// After the last slide the button offers a replay
+const toNextSlide = (video) =>
+  video.videoId === highlightsSlides.length - 1
+    ? { ...video, isLastVideo: true }
+    : { ...video, videoId: video.videoId + 1 };
+
 const VideoCarousel = () => {
   const videoRef = useRef([]);
   const videoSpanRef = useRef([]);
   const videoDivRef = useRef([]);
 
   const [video, setVideo] = useState({
-    isEnd: false,
     startPlay: false,
     videoId: 0,
     isLastVideo: false,
     isPlaying: false,
   });
 
-  const [loadedData, setLoadedData] = useState([]);
-  const { isEnd, isLastVideo, startPlay, videoId, isPlaying } = video;
+  const { isLastVideo, startPlay, videoId, isPlaying } = video;
 
   useGSAP(() => {
     gsap.to("#slider", {
@@ -26,10 +30,14 @@ const VideoCarousel = () => {
       duration: 2,
       ease: "power2.inOut",
     });
+  }, [videoId]);
+
+  // Start once, when the carousel first comes into view
+  useGSAP(() => {
     gsap.to("#video", {
       scrollTrigger: {
         trigger: "#video",
-        toggleActions: "restart none none none",
+        toggleActions: "play none none none",
       },
       onComplete: () => {
         setVideo((prevVideo) => ({
@@ -39,92 +47,79 @@ const VideoCarousel = () => {
         }));
       },
     });
-  }, [isEnd, videoId]);
+  }, []);
 
   useEffect(() => {
-    if (loadedData.length > 3) {
-      // If the video is the last video and no longer playing, then pause the video
-      if (!isPlaying) {
-        videoRef.current[videoId].pause();
-      } else {
-        // Find the specific video and then play it
-        startPlay && videoRef.current[videoId].play();
-      }
+    const current = videoRef.current[videoId];
+    if (!isPlaying) {
+      current.pause();
+    } else if (startPlay) {
+      current.play().catch((error) => {
+        // The video does not load: go on with the next one
+        if (error.name === "NotSupportedError") setVideo(toNextSlide);
+        // The browser does not allow it (low power mode): the button must say "play"
+        if (error.name === "NotAllowedError")
+          setVideo((prevVideo) => ({ ...prevVideo, isPlaying: false }));
+      });
     }
-  }, [startPlay, videoId, isPlaying, loadedData]);
-
-  const handleLoadedMetadata = (i, e) => {
-    setLoadedData((prevData) => [...prevData, e]);
-  };
+  }, [startPlay, videoId, isPlaying]);
 
   useEffect(() => {
     let currentProgress = 0;
-    let span = videoSpanRef.current;
-    if (span[videoId]) {
-      //Animate the video progress bar
-      let anim = gsap.to(span[videoId], {
-        onUpdate: () => {
-          const progress = Math.ceil(anim.progress() * 100);
+    const current = videoRef.current[videoId];
+    const dot = videoDivRef.current[videoId];
+    const bar = videoSpanRef.current[videoId];
+    //Animate the video progress bar
+    const anim = gsap.to(bar, {
+      onUpdate: () => {
+        const progress = Math.ceil(anim.progress() * 100);
 
-          if (progress !== currentProgress) {
-            currentProgress = progress;
-            gsap.to(videoDivRef.current[videoId], {
-              width:
-                window.innerWidth < 760
-                  ? "10vw"
-                  : window.innerWidth < 1200
-                  ? "10vW"
-                  : "4vw",
-            });
+        if (progress !== currentProgress) {
+          currentProgress = progress;
+          gsap.to(dot, {
+            width:
+              window.innerWidth < 760
+                ? "10vw"
+                : window.innerWidth < 1200
+                ? "10vW"
+                : "4vw",
+          });
 
-            gsap.to(span[videoId], {
-              width: `${currentProgress}%`,
-              backgroundColor: "white",
-            });
-          }
-        },
-        onComplete: () => {
-          if (isPlaying) {
-            gsap.to(videoDivRef.current[videoId], {
-              width: "12px",
-            });
-            gsap.to(span[videoId], {
-              backgroundColor: "#afafaf",
-            });
-          }
-        },
-      });
-      if (videoId === 0) {
-        anim.restart();
-      }
-      const animUpdate = () => {
-        anim.progress(
-          videoRef.current[videoId].currentTime /
-            highlightsSlides[videoId].videoDuration
-        );
-      };
-      if (isPlaying) {
-        gsap.ticker.add(animUpdate);
-      } else {
-        gsap.ticker.remove(animUpdate);
-      }
-    }
+          gsap.to(bar, {
+            width: `${currentProgress}%`,
+            backgroundColor: "white",
+          });
+        }
+      },
+      onComplete: () => {
+        if (startPlay) {
+          gsap.to(dot, {
+            width: "12px",
+          });
+          gsap.to(bar, {
+            backgroundColor: "#afafaf",
+          });
+        }
+      },
+    });
+    if (!startPlay) return;
+
+    const animUpdate = () => {
+      anim.progress(
+        current.currentTime / highlightsSlides[videoId].videoDuration
+      );
+    };
+    gsap.ticker.add(animUpdate);
+
+    return () => {
+      gsap.ticker.remove(animUpdate);
+      // Closes the dot of the slide that is over
+      anim.progress(1);
+    };
   }, [videoId, startPlay]);
 
-  const handleProcess = (type, i) => {
+  const handleProcess = (type) => {
     switch (type) {
-      case "video-end":
-        setVideo((prevVideo) => ({
-          ...prevVideo,
-          isEnd: true,
-          videoId: i + 1,
-        }));
-        break;
-
-      case "video-last":
-        setVideo((prevVideo) => ({ ...prevVideo, isLastVideo: true }));
-        break;
-
       case "video-reset":
         setVideo((prevVideo) => ({
           ...prevVideo,
@@ -165,7 +160,14 @@ const VideoCarousel = () => {
                   }`}
                   id="video"
                   playsInline={true}
-                  preload="auto"
+                  // Only the slide that plays and the next one load in full
+                  preload={
+                    startPlay && i <= videoId + 1
+                      ? "auto"
+                      : i === 0
+                      ? "metadata"
+                      : "none"
+                  }
                   muted
                   // Assign a ref to the video element. This allows access to the video element directly
                   ref={(el) => (videoRef.current[i] = el)}
@@ -176,15 +178,10 @@ const VideoCarousel = () => {
                       isPlaying: true,
                     }));
                   }}
-                  onEnded={() =>
-                    i !== 3
-                      ? handleProcess("video-end", i)
-                      : handleProcess("video-last")
-                  }
-                  onLoadedMetadata={(e) => handleLoadedMetadata(i, e)}
-                >
-                  <source src={list.video} type="video/mp4"></source>
-                </video>
+                  onEnded={() => setVideo(toNextSlide)}
+                  // On the element and not in a <source>: only then play() reports a video that does not load
+                  src={list.video}
+                />
               </div>
               <div className="absolute top-12 left-[5%] z-10">
                 {list.textLists.map((text) => (
@@ -199,10 +196,10 @@ const VideoCarousel = () => {
       </div>
       <div className="relative flex-center mt-10">
         <div className="flex-center py-5 px-7 bg-gray-300 backdrop-blur rounded-full">
-          {videoRef.current.map((_, i) => (
+          {highlightsSlides.map((list, i) => (
             <span
-              key={i}
-              className="mx-2 w-3 h-3 bg-gray-200 rounded-full relative cursor-pointer"
+              key={list.id}
+              className="mx-2 w-3 h-3 bg-gray-200 rounded-full relative"
               ref={(el) => (videoDivRef.current[i] = el)}
             >
               <span
@@ -213,17 +210,20 @@ const VideoCarousel = () => {
           ))}
         </div>
 
-        <button className="control-btn">
+        <button
+          type="button"
+          className="control-btn"
+          onClick={
+            isLastVideo
+              ? () => handleProcess("video-reset")
+              : !isPlaying
+              ? () => handleProcess("play")
+              : () => handleProcess("pause")
+          }
+        >
           <img
             src={isLastVideo ? replayImg : !isPlaying ? playImg : pauseImg}
             alt={isLastVideo ? "replay" : !isPlaying ? "play" : "pause"}
-            onClick={
-              isLastVideo
-                ? () => handleProcess("video-reset")
-                : !isPlaying
-                ? () => handleProcess("play")
-                : () => handleProcess("pause")
-            }
           />
         </button>
       </div>
