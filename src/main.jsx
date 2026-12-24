@@ -4,7 +4,7 @@ import App from "./App.jsx";
 import "./index.css";
 import * as Sentry from "@sentry/react";
 
-// Only the published site reports, not a run on my own machine
+// Only a production build reports, not the dev server
 if (import.meta.env.PROD) {
   Sentry.init({
     dsn: "https://ce0348dae1f39d0c79432705fb4240d1@o4507022380302336.ingest.us.sentry.io/4507022382268416",

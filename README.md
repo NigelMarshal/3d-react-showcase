@@ -22,7 +22,7 @@ It is a practice project, not made by or linked to Apple.
 
 ## How to get this up and running on my machine?
 
-You need Node 24 (22.13 or a newer 22 works too)
+You need Node 24.15 or newer (22.22.2 or a newer 22 works too)
 
 Just clone this repo
 

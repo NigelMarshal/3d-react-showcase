@@ -15,7 +15,8 @@ const Features = () => {
           start: "-10% bottom",
         },
         onComplete: () => {
-          videoRef.current.play();
+          // A browser may refuse to play (low power mode), then the page stays quiet
+          videoRef.current.play().catch(() => {});
         },
       });
     }
