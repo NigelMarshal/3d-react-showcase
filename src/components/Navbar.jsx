@@ -8,10 +8,7 @@ const Navbar = () => {
         <img src={appleImg} alt="Apple" width={14} height={18} />
         <ul className="flex flex-1 justify-center max-sm:hidden">
           {navLists.map((nav, i) => (
-            <li
-              className="px-5 text-sm cursor-pointer text-gray hover:text-white transition-all"
-              key={i}
-            >
+            <li className="px-5 text-sm text-gray" key={i}>
               {nav}
             </li>
           ))}

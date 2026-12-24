@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { heroVideo, smallHeroVideo } from "../utils";
+import { reduceMotion } from "../utils/animations";
 import { useEffect, useState } from "react";
 
 const Hero = () => {
@@ -25,7 +26,12 @@ const Hero = () => {
 
   useGSAP(() => {
     gsap.to(".hero-title", { opacity: 1, delay: 1.5 });
-    gsap.to("#cta", { opacity: 1, y: -50, delay: 2 });
+    gsap.to("#cta", {
+      opacity: 1,
+      y: -50,
+      delay: 2,
+      duration: reduceMotion ? 0 : 0.5,
+    });
   }, []);
 
   return (
@@ -34,8 +40,9 @@ const Hero = () => {
         <h1 className="hero-title">iPhone 15 Pro</h1>
         <div className="md:w-10/12 w-9/12">
           <video
-            className="pointer-events-none"
-            autoPlay
+            className={reduceMotion ? "" : "pointer-events-none"}
+            autoPlay={!reduceMotion}
+            controls={reduceMotion}
             muted
             playsInline={true}
             key={videoSrc}

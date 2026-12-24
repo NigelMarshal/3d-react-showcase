@@ -88,7 +88,7 @@ canvas {
   }
 
   .link {
-    @apply text-blue hover:underline cursor-pointer flex items-center text-xl opacity-0 translate-y-20;
+    @apply text-blue flex items-center text-xl opacity-0 translate-y-20;
   }
 
   .control-btn {
