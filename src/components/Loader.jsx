@@ -1,5 +1,4 @@
 import { Html } from "@react-three/drei";
-import React from "react";
 
 // The portal keeps the loader in one element, without it Html moves and fails to unmount in React 19
 const Loader = ({ portal }) => {
