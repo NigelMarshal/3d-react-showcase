@@ -10,6 +10,9 @@ import { useEffect } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
+// Google's decoder for the compressed model, served from public/draco and not from Google's server
+useGLTF.setDecoderPath("/draco/");
+
 function Model(props) {
   const { nodes, materials } = useGLTF("/models/scene.glb");
   const texture = useTexture(props.item.img);
