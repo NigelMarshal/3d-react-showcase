@@ -33,8 +33,6 @@ and then run `npm run dev` to boot up local server
 
 And you're all ready to go!
 
-`npm test` runs the tests, `npm run lint` checks the code
-
 ## Credits
 
 The 3D model is ["Apple iPhone 15 Pro Max Black"](https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7) by [polyman](https://sketchfab.com/Polyman_3D), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I changed its colours and the picture on its screen.
