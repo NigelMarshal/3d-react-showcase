@@ -146,7 +146,14 @@ function Model(props) {
         material={materials.pIJKfZsazmcpEiU}
         scale={0.01}
       >
-        <meshStandardMaterial roughness={1} map={texture} />
+        {/* The screen gives its own light, the lights around it are too low to show the picture */}
+        <meshStandardMaterial
+          roughness={1}
+          map={texture}
+          emissive="white"
+          emissiveMap={texture}
+          emissiveIntensity={1.25}
+        />
       </mesh>
       <mesh
         castShadow

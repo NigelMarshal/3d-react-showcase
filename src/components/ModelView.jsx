@@ -30,8 +30,8 @@ const ModelView = ({
       id={gsapType}
       className={`w-full h-full absolute touch-pan-y! ${index === 2 ? "right-[-100%]" : ""}`}
     >
-      {/* Ambient light */}
-      <ambientLight intensity={5} />
+      {/* Ambient light, kept low: it also reflects off the phone, and more of it washes the colours out */}
+      <ambientLight intensity={1} />
       <PerspectiveCamera makeDefault position={[0, 0, 4]} />
 
       <Lights />

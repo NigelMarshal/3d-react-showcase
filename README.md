@@ -12,7 +12,7 @@ It is a practice project, not made by or linked to Apple.
 ## Technologies used:
 
 - React 19
-- Three.js 0.181 (with React Three Fiber 9 and Drei 10)
+- Three.js 0.188 (with React Three Fiber 9 and Drei 10)
 - GSAP 3
 - Vite 8
 - Tailwind CSS 4
