@@ -10,6 +10,9 @@ import { useEffect } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
+// Google's decoder for the compressed model, served from public/draco and not from Google's server
+useGLTF.setDecoderPath("/draco/");
+
 function Model(props) {
   const { nodes, materials } = useGLTF("/models/scene.glb");
   const texture = useTexture(props.item.img);
@@ -143,7 +146,14 @@ function Model(props) {
         material={materials.pIJKfZsazmcpEiU}
         scale={0.01}
       >
-        <meshStandardMaterial roughness={1} map={texture} />
+        {/* The screen gives its own light, the lights around it are too low to show the picture */}
+        <meshStandardMaterial
+          roughness={1}
+          map={texture}
+          emissive="white"
+          emissiveMap={texture}
+          emissiveIntensity={1.25}
+        />
       </mesh>
       <mesh
         castShadow
