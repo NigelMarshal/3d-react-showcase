@@ -21,14 +21,14 @@ const ModelView = ({
 }) => {
   const viewRef = useRef();
 
-  // OrbitControls switches touch scrolling off with an inline style, !touch-pan-y wins from it:
+  // OrbitControls switches touch scrolling off with an inline style, touch-pan-y! wins from it:
   // a finger that goes up or down scrolls the page, one that goes sideways turns the phone
   return (
     <View
       ref={viewRef}
       index={index}
       id={gsapType}
-      className={`w-full h-full absolute !touch-pan-y ${index === 2 ? "right-[-100%]" : ""}`}
+      className={`w-full h-full absolute touch-pan-y! ${index === 2 ? "right-[-100%]" : ""}`}
     >
       {/* Ambient light */}
       <ambientLight intensity={5} />

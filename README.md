@@ -15,7 +15,7 @@ It is a practice project, not made by or linked to Apple.
 - Three.js 0.181 (with React Three Fiber 9 and Drei 10)
 - GSAP 3
 - Vite 8
-- Tailwind CSS 3
+- Tailwind CSS 4
 
 ![How to use](https://media.giphy.com/media/Wsju5zAb5kcOfxJV9i/giphy.gif)
 
